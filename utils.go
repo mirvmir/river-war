@@ -43,6 +43,7 @@ func postJSON[Req, Resp any](cli *http.Client, url string, body Req) (Resp, erro
 	if err = json.Unmarshal(answerBody, &answer); err != nil {
 		return zero, err
 	}
+
 	return answer, nil
 }
 
@@ -56,5 +57,6 @@ func getText(ask string) (string, error) {
 	if scanner.Scan() {
 		return normalize(scanner.Text()), nil
 	}
+
 	return "", scanner.Err()
 }

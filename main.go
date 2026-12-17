@@ -37,7 +37,7 @@ func main() {
 		}
 		if s == "done" {
 			done = true
-			os.Exit(0)
+			break
 		}
 		fmt.Println(`Вы ввели: ` + s + ``)
 	}

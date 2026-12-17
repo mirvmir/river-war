@@ -7,7 +7,6 @@ import (
 	"testing"
 )
 
-// Код и message ошибки доходят до вызывающего: по ним §4.5 выбирает действие.
 func TestParsePlacement(t *testing.T) {
 	ships := []int{3, 2, 1}
 
@@ -53,6 +52,7 @@ func TestParsePlacement(t *testing.T) {
 	})
 }
 
+// Код и message доходят до вызывающего: §4.5 требует напечатать message целиком.
 func TestPostJSONReturnsAPIError(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusNotFound)

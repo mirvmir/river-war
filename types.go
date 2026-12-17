@@ -1,6 +1,9 @@
 package main
 
-import "errors"
+import (
+	"errors"
+	"fmt"
+)
 
 const (
 	StatusWait      = "wait"
@@ -29,6 +32,17 @@ const (
 )
 
 var ErrInvalidToken = errors.New("invalid token")
+
+// APIError — ответ сервера с кодом, отличным от 200: HTTP-код плюс message из тела (§3.6).
+// Код нужен вызывающему: 404/409/410 требуют разных действий (§4.5).
+type APIError struct {
+	Code    int
+	Message string
+}
+
+func (e *APIError) Error() string {
+	return fmt.Sprintf("http %d: %s", e.Code, e.Message)
+}
 
 type HelloRequest struct {
 	UserToken string `json:"userToken"`

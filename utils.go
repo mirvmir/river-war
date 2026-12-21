@@ -116,6 +116,10 @@ var stdin = bufio.NewScanner(os.Stdin)
 
 func getText(ask string) (string, error) {
 	fmt.Println(ask)
+	return readText()
+}
+
+func readText() (string, error) {
 	if !stdin.Scan() {
 		if err := stdin.Err(); err != nil {
 			return "", err
@@ -124,4 +128,26 @@ func getText(ask string) (string, error) {
 	}
 
 	return normalize(stdin.Text()), nil
+}
+
+func printBoards(state StateResponse) {
+	size := max(len(state.OwnBoard), len(state.EnemyView))
+	if size == 0 {
+		return
+	}
+
+	const indent = "\t\t\t"
+	fmt.Print(indent)
+	for position := range size {
+		if position%10 == 0 {
+			fmt.Print(position / 10 % 10)
+		} else {
+			fmt.Print(" ")
+		}
+	}
+	fmt.Print("\n", indent)
+	for position := range size {
+		fmt.Print(position % 10)
+	}
+	fmt.Printf("\n своё поле |%s|\n соперник |%s|\n", state.OwnBoard, state.EnemyView)
 }
